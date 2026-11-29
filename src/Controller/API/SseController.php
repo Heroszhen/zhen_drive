@@ -8,31 +8,24 @@ use App\Entity\MessageEvent;
 use Doctrine\ORM\EntityManagerInterface;
 use Hhxsv5\SSE\Event;
 use Hhxsv5\SSE\SSE;
-use Hhxsv5\SSE\StopSSEException;
+// use Hhxsv5\SSE\StopSSEException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Security\Core\Exception\AccessDeniedException;
-use Symfony\Component\Security\Core\User\UserInterface;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
+#[IsGranted('ROLE_ADMIN')]
 #[Route('/api/sse')]
 final class SseController extends AbstractController
 {
     public function __construct(
         private EntityManagerInterface $entityManager,
-        private Security $security,
     ) {
     }
 
     #[Route('/event', name: 'app_sse_event', methods: ['GET'])]
     public function index(): StreamedResponse
     {
-        $user = $this->security->getUser();
-        if (!$user instanceof UserInterface) {
-            throw new AccessDeniedException();
-        }
-
         $em = $this->entityManager;
 
         $response = new StreamedResponse();
