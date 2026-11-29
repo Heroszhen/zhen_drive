@@ -49,6 +49,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(length: 180)]
     #[Assert\Email()]
+    #[Assert\NotBlank]
     #[Groups(['user:read'])]
     private ?string $email = null;
 
@@ -67,6 +68,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(length: 100, nullable: true)]
     #[Groups(['user:read'])]
+    #[Assert\Regex(pattern: '/^[a-zA-Z0-9_-]+$/', message: 'Lettres, chiffres, - et _ uniquement.')]
+    #[Assert\NotBlank]
     private ?string $name = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]

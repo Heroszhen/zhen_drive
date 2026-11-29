@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Command;
 
 use App\Entity\User;
+use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -32,6 +33,7 @@ class AddUserCommand extends Command
     public function __construct(
         private UserPasswordHasherInterface $passwordHasher,
         private EntityManagerInterface $entityManager,
+        private readonly UserRepository $userRepository,
         private ValidatorInterface $validator,
         private HttpClientInterface $httpClient,
     ) {
@@ -57,6 +59,20 @@ class AddUserCommand extends Command
         $name = $input->getArgument('name');
         $canAddFolder = $input->getOption('canAddFolder');
         $isAdmin = $input->getOption('isAdmin');
+
+        $found = $this->userRepository->findOneBy(['email' => $email]);
+        if ($found instanceof User) {
+            $io->error('email already used');
+
+            return Command::FAILURE;
+        }
+
+        $found = $this->userRepository->findOneBy(['name' => $name]);
+        if ($found instanceof User) {
+            $io->error('name already used');
+
+            return Command::FAILURE;
+        }
 
         $user = new User();
         $hashedPassword = $this->passwordHasher->hashPassword(
