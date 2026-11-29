@@ -34,7 +34,7 @@ use Symfony\Component\Validator\Constraints as Assert;
             controller: GetUserByToken::class,
             read: false
         ),
-        new Get(security: "is_granted('ROLE_ADMIN') or object.owner == user"),
+        new Get(security: "is_granted('ROLE_ADMIN') or object == user"),
     ]
 )]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
