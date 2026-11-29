@@ -46,9 +46,9 @@ final class SecurityController extends AbstractController
         }
 
         try {
-            $response = $this->httpClient->request('POST', $_ENV['GOOGLE_USERINFO_URL'], [
-                'headers' => [
-                    'Authorization' => "Bearer {$content['access_token']}",
+            $response = $this->httpClient->request('GET', 'https://oauth2.googleapis.com/tokeninfo', [
+                'query' => [
+                    'access_token' => $content['access_token'],
                 ],
             ]);
 
@@ -57,7 +57,11 @@ final class SecurityController extends AbstractController
             }
 
             $result = json_decode($response->getContent(), true, 512, JSON_THROW_ON_ERROR);
-            if (true !== $result['email_verified'] || empty($result['email'])) {
+            if ('true' !== $result['email_verified'] || empty($result['email']) || empty($result['aud'])) {
+                throw new AccessDeniedHttpException('Access denied');
+            }
+
+            if ($result['aud'] !== $_ENV['GOOGLE_CLIENT_ID_FRONT']) {
                 throw new AccessDeniedHttpException('Access denied');
             }
 
