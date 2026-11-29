@@ -6,7 +6,7 @@ import './ReaderModal.scss';
 const ReaderModal = (props) => {
   const modalBtn = useRef(null);
   const modalBtnClose = useRef(null);
-  const ZHEN_FRONT_SERVICE_FILE_VIEW = process.env.ZHEN_FRONT_SERVICE + '/file-view';
+  const ZHEN_FRONT_SERVICE_FILE_VIEW = process.env.ZHEN_FRONT_SERVICE_FRONT + '/file-view';
   const iframeRef = useRef(null);
 
   useEffect(() => {

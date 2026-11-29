@@ -45,17 +45,21 @@ final class RoutesListener
 
     private function checkS3Routes(): void
     {
-        $content = json_decode($this->request->getContent(), true);
-        if (!isset($content['path'])) {
-            return;
-        }
-
         /** @var User $user */
         $user = $this->user;
+
         $pattern = "{$_ENV['APP_ENV']}\/{$user->getName()}";
-        $result = preg_match("/^{$pattern}/", $content['path'], $matches);
-        if (!$result) {
-            throw new BadRequestHttpException('Erreur');
+        $content = json_decode($this->request->getContent(), true) ?? $this->request->request->all();
+
+        foreach ($content as $key => $value) {
+            if (!str_contains(strtolower($key), 'path')) {
+                continue;
+            }
+
+            $result = preg_match("/^{$pattern}\//", $value, $matches);
+            if (!$result) {
+                throw new BadRequestHttpException('Erreur');
+            }
         }
     }
 }

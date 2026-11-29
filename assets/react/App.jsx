@@ -75,7 +75,7 @@ function App() {
   return (
     <>
       <MessageModalContext.Provider value={{ setModalConfig, toast }}>
-        <GoogleOAuthProvider clientId={process.env.GOOGLE_CLIENT_ID}>
+        <GoogleOAuthProvider clientId={process.env.GOOGLE_CLIENT_ID_FRONT}>
           <RoutesWrapper canQuery={canQuery} />
         </GoogleOAuthProvider>
         {loader && <Loader />}

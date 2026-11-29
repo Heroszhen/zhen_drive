@@ -62,7 +62,11 @@ Encore
     config.corejs = '3.38';
   })
   .configureDefinePlugin((options) => {
-    options['process.env'] = JSON.stringify(process.env); //get variables from env file for front
+    const newEnv = {};
+    for (let key in process.env) {
+      if (key === 'APP_ENV' || key.endsWith('_FRONT')) newEnv[key] = process.env[key];
+    }
+    options['process.env'] = JSON.stringify(newEnv); //get variables from env file for front
   })
 
   // enables Sass/SCSS support
