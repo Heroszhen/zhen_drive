@@ -21,7 +21,7 @@ class S3Service
     public function getFolder(string $path): ?array
     {
         try {
-            $response = $this->s3Client->request('POST', '/api/s3files/list-folder', [
+            $response = $this->s3Client->request('POST', 's3files/list-folder', [
                 'json' => ['bucket' => $_ENV['S3_BUCKET'], 'path' => $path],
             ]);
 
@@ -36,7 +36,7 @@ class S3Service
     public function addFolder(string $path): ?array
     {
         try {
-            $response = $this->s3Client->request('POST', $_ENV['ZHEN_API_ENDPOINT'].'/s3files/folder', [
+            $response = $this->s3Client->request('POST', 's3files/folder', [
                 'json' => ['bucket' => $_ENV['S3_BUCKET'], 'path' => $path],
             ]);
 
@@ -51,7 +51,7 @@ class S3Service
     public function deleteDrive(string $path): bool
     {
         try {
-            $response = $this->s3Client->request('POST', $_ENV['ZHEN_API_ENDPOINT'].'/s3files/delete', [
+            $response = $this->s3Client->request('POST', 's3files/delete', [
                 'json' => ['bucket' => $_ENV['S3_BUCKET'], 'path' => $path],
             ]);
 
@@ -82,7 +82,7 @@ class S3Service
             $formData = new FormDataPart($formParts);
             $headers = $formData->getPreparedHeaders()->toArray();
 
-            $response = $this->s3Client->request('POST', $_ENV['ZHEN_API_ENDPOINT'].'/s3files/file', [
+            $response = $this->s3Client->request('POST', 's3files/file', [
                 'headers' => $headers,
                 'body' => $formData->bodyToString(),
             ]);
@@ -98,7 +98,7 @@ class S3Service
     public function getBucket(string $path): ?array
     {
         try {
-            $response = $this->s3Client->request('POST', $_ENV['ZHEN_API_ENDPOINT'].'/s3files/bucket', [
+            $response = $this->s3Client->request('POST', 's3files/bucket', [
                 'json' => ['bucket' => $_ENV['S3_BUCKET'], 'path' => $path],
             ]);
 
@@ -113,7 +113,7 @@ class S3Service
     public function getFileUrl(string $path): ?array
     {
         try {
-            $response = $this->s3Client->request('POST', $_ENV['ZHEN_API_ENDPOINT'].'/s3files/file-url', [
+            $response = $this->s3Client->request('POST', 's3files/file-url', [
                 'json' => ['bucket' => $_ENV['S3_BUCKET'], 'path' => $path],
             ]);
 
@@ -127,7 +127,7 @@ class S3Service
 
     public function rename(string $oldPath, string $newPath, bool $isFile = true): ?array
     {
-        $url = $_ENV['ZHEN_API_ENDPOINT'].'/s3files/rename-';
+        $url = 's3files/rename-';
         $url .= $isFile ? 'file' : 'folder';
 
         try {
@@ -146,7 +146,7 @@ class S3Service
     public function getFolderFolders(string $path): ?array
     {
         try {
-            $response = $this->s3Client->request('POST', $_ENV['ZHEN_API_ENDPOINT'].'/s3files/folder/folders', [
+            $response = $this->s3Client->request('POST', 's3files/folder/folders', [
                 'json' => ['bucket' => $_ENV['S3_BUCKET'], 'path' => $path],
             ]);
 
@@ -160,7 +160,7 @@ class S3Service
 
     public function modifyFile(string $path, string $content): ?array
     {
-        $url = $_ENV['ZHEN_API_ENDPOINT'].'/s3files/modify-file';
+        $url = 's3files/modify-file';
 
         try {
             $response = $this->s3Client->request('POST', $url, [

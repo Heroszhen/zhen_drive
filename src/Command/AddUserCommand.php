@@ -101,7 +101,7 @@ class AddUserCommand extends Command
         if ('true' === $canAddFolder) {
             $response = $this->httpClient->request(
                 'POST',
-                $_ENV['ZHEN_API_ENDPOINT'].'/s3files/folder',
+                $_ENV['ZHEN_API_ENDPOINT'].'s3files/folder',
                 [
                     'headers' => [
                         'X-AUTH-API-KEY' => $_ENV['ZHEN_API_APIKEY'],
