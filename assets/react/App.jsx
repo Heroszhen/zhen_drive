@@ -29,12 +29,13 @@ function App() {
       if (options.method?.toLowerCase() === 'patch') {
         options.headers['Content-Type'] = 'application/merge-patch+json';
       }
-      const response = await originalFetch.apply(this, [url, options]);
 
-      setLoader(false);
+      let response;
 
-      const clonedResponse = response.clone();
       try {
+        response = await originalFetch.apply(this, [url, options]);
+        const clonedResponse = response.clone();
+
         if (clonedResponse.ok === false) {
           let msg = '';
           const jsonResponse = await clonedResponse.json();
@@ -62,6 +63,8 @@ function App() {
           autoClose: 1000,
           theme: 'light',
         });
+      } finally {
+        setLoader(false);
       }
 
       return response;
