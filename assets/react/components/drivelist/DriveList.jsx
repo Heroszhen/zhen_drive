@@ -70,61 +70,60 @@ const DriveList = (props) => {
             </tr>
           </thead>
           <tbody onMouseLeave={() => setCanDrag(false)}>
-            {drive
-              .map((elm, index) => {
-                if (!elm.name.toLowerCase().includes(props.keywords.toLowerCase())) return null;
-                return (
-                  <tr
-                    key={index}
-                    className={`drive-elm${driveIndex === index ? ' active' : ''}${elm.fullName.endsWith('/') ? ' drive-folder' : ''}`}
-                    onClick={() => setDriveIndex(index)}
-                    onDoubleClick={() => setCanDrag(true)}
-                    data-key={index}
-                    draggable={canDrag}
-                    onDragStart={handleDragStart}
-                    onDragEnd={handleDragEnd}
-                    onDragEnter={handleDragEnter}
-                    onDrop={handleDrop}>
-                    <th scope="row">
-                      <div className="d-flex align-items-center wrap-filename">
-                        <span className="me-2 text-[23px]">{getExtensionIcon(elm)}</span>
-                        <div className="w-[calc(100%-25px)] ww-break-word">
-                          <span
-                            className="cursor-pointer"
-                            onDoubleClick={(e) => {
-                              e.stopPropagation();
-                              props.openDriveElement(index);
-                            }}>
-                            {elm.name}
-                          </span>
-                        </div>
+            {drive.map((elm, index) => {
+              if (!elm.name.toLowerCase().includes(props.keywords.toLowerCase())) return null;
+              return (
+                <tr
+                  key={index}
+                  className={`drive-elm${driveIndex === index ? ' active' : ''}${elm.fullName.endsWith('/') ? ' drive-folder' : ''}`}
+                  onClick={() => setDriveIndex(index)}
+                  onDoubleClick={() => setCanDrag(true)}
+                  data-key={index}
+                  draggable={canDrag}
+                  onDragStart={handleDragStart}
+                  onDragEnd={handleDragEnd}
+                  onDragEnter={handleDragEnter}
+                  onDrop={handleDrop}>
+                  <th scope="row">
+                    <div className="d-flex align-items-center wrap-filename">
+                      <span className="me-2 text-[23px]">{getExtensionIcon(elm)}</span>
+                      <div className="w-[calc(100%-25px)] ww-break-word">
+                        <span
+                          className="cursor-pointer"
+                          onDoubleClick={(e) => {
+                            e.stopPropagation();
+                            props.openDriveElement(index);
+                          }}>
+                          {elm.name}
+                        </span>
                       </div>
-                    </th>
-                    <td>
-                      {elm.fullName.endsWith('/')
-                        ? '-'
-                        : (() => {
+                    </div>
+                  </th>
+                  <td>
+                    {elm.fullName.endsWith('/')
+                      ? '-'
+                      : (() => {
                           const { size, unit } = convertS3Size(elm.size);
                           return size + ' ' + unit;
                         })()}
-                    </td>
-                    <td>{moment(elm.updated).format('DD/MM/YYYY')}</td>
-                    <td>
-                      <div className="dropdown">
-                        <div data-bs-toggle="dropdown" aria-expanded="false">
-                          <i className="bi bi-three-dots"></i>
-                        </div>
-                        <div
-                          className="dropdown-menu p-1"
-                          style={getDropDownMenuPosition()}
-                          onClick={(e) => e.stopPropagation()}>
-                          {driveIndex === index && <MenuActions />}
-                        </div>
+                  </td>
+                  <td>{moment(elm.updated).format('DD/MM/YYYY')}</td>
+                  <td>
+                    <div className="dropdown">
+                      <div data-bs-toggle="dropdown" aria-expanded="false">
+                        <i className="bi bi-three-dots"></i>
                       </div>
-                    </td>
-                  </tr>
-                )
-              })}
+                      <div
+                        className="dropdown-menu p-1"
+                        style={getDropDownMenuPosition()}
+                        onClick={(e) => e.stopPropagation()}>
+                        {driveIndex === index && <MenuActions />}
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </section>

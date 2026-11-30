@@ -1,17 +1,17 @@
 import React, { useState, useEffect, createContext } from 'react';
 import RoutesWrapper from './route/RoutesWrapper.jsx';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import Loader from './components/Loader/Loader.jsx';
 import { ToastContainer, toast } from 'react-toastify';
 import useUserStore, { getUser } from './stores/userStore.js';
 import MessageModal from './components/MessageModal/MessageModal.jsx';
 import * as translations from './stores/translations.json';
 import { GoogleOAuthProvider } from '@react-oauth/google';
+import { logout } from './services/util.js';
 
 export const MessageModalContext = createContext();
 
 function App() {
-  const navigate = useNavigate();
   const reactLocation = useLocation();
   const [canQuery, setCanQuery] = useState(false);
   const { fetch: originalFetch } = window;
@@ -44,16 +44,17 @@ function App() {
               msg += `${entry['propertyPath']} : ${translations[entry['message']] ?? entry['message']} `;
             }
           }
-          if (jsonResponse['hydra:description'])
+          if (jsonResponse['hydra:description']) {
             msg += translations[jsonResponse.message] ?? jsonResponse.message + ' ';
+          }
+
           toast.error(msg, {
             autoClose: 5000,
             theme: 'light',
           });
 
-          if (clonedResponse.status === 401 && reactLocation.pathname !== '/') {
-            localStorage.removeItem('token');
-            navigate('/');
+          if (clonedResponse.status === 401 && window.location.pathname !== '/') {
+            logout();
           }
         }
       } catch (e) {
