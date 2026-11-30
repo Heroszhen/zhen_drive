@@ -46,7 +46,7 @@ function App() {
             }
           }
           if (jsonResponse['hydra:description']) {
-            msg += translations[jsonResponse.message] ?? jsonResponse.message + ' ';
+            msg += translations[jsonResponse['hydra:description']] ?? jsonResponse['hydra:description'] + ' ';
           }
 
           toast.error(msg, {
