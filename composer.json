@@ -94,6 +94,9 @@
         "server-http": [
             "Composer\\Config::disableProcessTimeout",
             "@php -S 127.0.0.1:8000 -t public"
+        ],
+        "install-production": [
+            "@php composer2.6.6.phar install --no-dev --optimize-autoloader"
         ]
     },
     "conflict": {

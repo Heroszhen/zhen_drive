@@ -46,14 +46,14 @@ final class SecurityController extends AbstractController
         }
 
         try {
-            $response = $this->httpClient->request('GET', 'https://oauth2.googleapis.com/tokeninfo', [
+            $response = $this->httpClient->request('GET', $_ENV['GOOGLE_USERINFO_URL'], [
                 'query' => [
                     'access_token' => $content['access_token'],
                 ],
             ]);
 
             if (200 !== $response->getStatusCode()) {
-                throw new \Exception('app_get_login_token: '.$response->getContent(false));
+                throw new \Exception('app_get_login_token: ' . $response->getContent(false));
             }
 
             $result = json_decode($response->getContent(), true, 512, JSON_THROW_ON_ERROR);
